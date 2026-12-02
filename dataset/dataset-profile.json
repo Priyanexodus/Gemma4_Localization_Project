@@ -1,0 +1,136 @@
+{
+  "dataset": "PatchPoint",
+  "source_archive": "localization_stage1_dataset.zip",
+  "source_archive_sha256": "d6c5994091b4bd2558ef8cd0cbb19a377e41f4778766d11f0a537aa141f3b2c1",
+  "compiler": "localization-1.1",
+  "totals": {
+    "registered_tasks": 129,
+    "eligible_tasks": 127,
+    "excluded_tasks": 2,
+    "title_only_tasks": 126,
+    "edit_targets": 873,
+    "edit_targets_with_symbol": 771
+  },
+  "by_split": {
+    "train": {
+      "registered_tasks": 68,
+      "eligible_tasks": 67,
+      "excluded_tasks": 1,
+      "title_only_tasks": 65,
+      "edit_targets": 595,
+      "edit_targets_with_symbol": 514
+    },
+    "validation": {
+      "registered_tasks": 13,
+      "eligible_tasks": 13,
+      "excluded_tasks": 0,
+      "title_only_tasks": 13,
+      "edit_targets": 26,
+      "edit_targets_with_symbol": 25
+    },
+    "test": {
+      "registered_tasks": 48,
+      "eligible_tasks": 47,
+      "excluded_tasks": 1,
+      "title_only_tasks": 48,
+      "edit_targets": 252,
+      "edit_targets_with_symbol": 232
+    }
+  },
+  "by_repository": {
+    "Textualize/rich": {
+      "split": "test",
+      "registered_tasks": 48,
+      "eligible_tasks": 47,
+      "excluded_tasks": 1,
+      "title_only_tasks": 48,
+      "edit_targets": 252,
+      "edit_targets_with_symbol": 232
+    },
+    "encode/httpx": {
+      "split": "train",
+      "registered_tasks": 1,
+      "eligible_tasks": 1,
+      "excluded_tasks": 0,
+      "title_only_tasks": 1,
+      "edit_targets": 27,
+      "edit_targets_with_symbol": 21
+    },
+    "fastapi/fastapi": {
+      "split": "train",
+      "registered_tasks": 67,
+      "eligible_tasks": 66,
+      "excluded_tasks": 1,
+      "title_only_tasks": 64,
+      "edit_targets": 568,
+      "edit_targets_with_symbol": 493
+    },
+    "psf/requests": {
+      "split": "validation",
+      "registered_tasks": 13,
+      "eligible_tasks": 13,
+      "excluded_tasks": 0,
+      "title_only_tasks": 13,
+      "edit_targets": 26,
+      "edit_targets_with_symbol": 25
+    }
+  },
+  "edit_targets_by_operation": {
+    "delete": 80,
+    "insert": 306,
+    "new_file": 26,
+    "replace": 461
+  },
+  "edit_targets_per_eligible_task": {
+    "median": 3,
+    "max": 69,
+    "histogram": {
+      "1": 43,
+      "2": 20,
+      "3": 11,
+      "4": 10,
+      "5": 3,
+      "6": 7,
+      "7": 4,
+      "8": 1,
+      "9": 3,
+      "10": 4,
+      "11": 2,
+      "12": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "17": 1,
+      "19": 1,
+      "20": 3,
+      "21": 1,
+      "22": 2,
+      "27": 2,
+      "43": 1,
+      "48": 1,
+      "51": 1,
+      "52": 1,
+      "69": 1
+    }
+  },
+  "target_files_per_eligible_task": {
+    "median": 1,
+    "max": 11,
+    "histogram": {
+      "1": 91,
+      "2": 19,
+      "3": 5,
+      "4": 3,
+      "5": 1,
+      "7": 2,
+      "8": 1,
+      "9": 2,
+      "10": 2,
+      "11": 1
+    }
+  },
+  "eligible_tasks_without_symbol_targets": 2,
+  "exclusions_by_reason": {
+    "ambiguous_full_file_removal": 2
+  }
+}
