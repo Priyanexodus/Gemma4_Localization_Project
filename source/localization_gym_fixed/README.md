@@ -1,6 +1,6 @@
 # Gemma 4 E4B localization gym
 
-Open `Gemma4_E4B_Localization_Gym.ipynb` on Kaggle. The notebook includes the gym source and your Stage 1 dataset. Attach the official wheelhouse (or `wheel_gemma.zip`) and the matching repository assets. The default run audits the dataset, checks the six actions on a fixture and replays the real FastAPI episode. The optional training cell needs a local Hugging Face E4B instruction checkpoint compatible with NF4 training, CUDA, PEFT, bitsandbytes and accelerate.
+This directory contains the inspectable Gym source and standalone CLI. For the current Kaggle workflow and its separate runtime bundle, follow the [project setup guide](../../README.md#run-the-v12-notebook-on-kaggle). The notebook and CLI use different run defaults.
 
 ## Repository interface
 
@@ -8,25 +8,25 @@ The host opens a fresh SWE-gemma 0.2.11 context per rollout. Four actions delega
 
 ## Local entry points
 
-From the package parent, set `LOCALIZATION_ASSETS` to the directory containing `snapshots`, `graphs` and `embeddings`. For the provided real sample use `resources/fastapi_15745`. Install the supplied host wheel in its compatible Python environment.
+Run the commands from the repository's `source/` directory. The fixture test needs Python and Git. The dataset audit also needs a Stage 1 ZIP. Set `DATASET` to that archive's absolute path for the POSIX shell commands below.
 
 ```sh
-python -m localization_gym audit
-python -m unittest localization_gym.test_gym -v
-python -m unittest localization_gym.test_official localization_gym.test_training -v
-python -m localization_gym.smoke
+python -m unittest localization_gym_fixed.test_gym -v
+python -m localization_gym_fixed audit --dataset "$DATASET"
 ```
 
-Run model experiments with a full asset mount and one new output directory per command. The following commands use POSIX shell syntax. Set MODEL to the local E4B checkpoint path first.
+For live integration and model experiments, set `LOCALIZATION_ASSETS` to the directory containing `snapshots`, `graphs`, and `embeddings`. The smoke control needs the assets for `fastapi_15745`. The live wheel test needs SWE-gemma and NumPy, and the optimizer test needs PyTorch. Set `MODEL` to the local E4B checkpoint path and use a new output directory per CLI run.
 
 ```sh
-python -m localization_gym combined --output runs/retrieval
-python -m localization_gym evaluate --model "$MODEL" --output runs/base
-python -m localization_gym sft --model "$MODEL" --output runs/sft
-python -m localization_gym evaluate --model "$MODEL" --adapter runs/sft/adapter --output runs/sft-validation
-python -m localization_gym grpo --model "$MODEL" --adapter runs/sft/adapter --discovery 0 --output runs/terminal
-python -m localization_gym grpo --model "$MODEL" --adapter runs/sft/adapter --discovery 0.15 --output runs/shaped
-python -m localization_gym action --model "$MODEL" --adapter runs/sft/adapter --discovery 0.15 --output runs/action
+python -m unittest localization_gym_fixed.test_official localization_gym_fixed.test_training -v
+python -m localization_gym_fixed.smoke --dataset "$DATASET"
+python -m localization_gym_fixed combined --dataset "$DATASET" --output runs/retrieval
+python -m localization_gym_fixed evaluate --dataset "$DATASET" --model "$MODEL" --output runs/base
+python -m localization_gym_fixed sft --dataset "$DATASET" --model "$MODEL" --output runs/sft
+python -m localization_gym_fixed evaluate --dataset "$DATASET" --model "$MODEL" --adapter runs/sft/adapter --output runs/sft-validation
+python -m localization_gym_fixed grpo --dataset "$DATASET" --model "$MODEL" --adapter runs/sft/adapter --discovery 0 --output runs/terminal
+python -m localization_gym_fixed grpo --dataset "$DATASET" --model "$MODEL" --adapter runs/sft/adapter --discovery 0.15 --output runs/shaped
+python -m localization_gym_fixed action --dataset "$DATASET" --model "$MODEL" --adapter runs/sft/adapter --discovery 0.15 --output runs/action
 ```
 
 Each RL arm starts from the same SFT checkpoint. Evaluate its selected adapter with the same held-out tasks, decoding settings and budgets. Use `--tasks` or `--task-id` for a bounded run. Training defaults to 67 eligible training issues. Evaluation defaults to 13 validation issues, with 47 test issues reserved for final evaluation. Two of the 129 registered tasks were excluded during label compilation. Only training steps write adapter weights. Group rollouts log exact prompt/action IDs, sampling log probabilities and private per-step rewards in the output directory.

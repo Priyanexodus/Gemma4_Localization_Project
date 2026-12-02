@@ -101,7 +101,7 @@ erDiagram
 | `symbol` | string or null | Qualified Python owner when available. A `.<module>` suffix marks module scope. |
 | `symbol_mask` | boolean | True when a symbol is available for this target. The scorer omits symbol credit for any gold file that contains a target with a missing symbol. |
 
-Whole-file operations use paths with null line coordinates. For a real `new_file` instance, see the [local instance card](local-instance/INSTANCE_CARD.md). The [Kaggle metadata draft](KAGGLE_METADATA.md) includes a synthetic `replace` example with a concrete line span.
+Whole-file operations use paths with null line coordinates. A synthetic `replace` target might use `demo/helpers.py` for both paths, `demo.helpers.format_title` for the symbol, `true` for `symbol_mask`, `[41, 43]` for `old_span`, and `null` for `insertion_anchor`. This covers three old-source lines. The original checkout contains a real `new_file` example in `local-instance/INSTANCE_CARD.md`.
 
 ## Composition and splits
 

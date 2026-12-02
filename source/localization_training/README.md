@@ -1,8 +1,8 @@
 # Stage 1 · Build the localization dataset on CPU
 
-Import `01_build_localization_dataset_CPU.ipynb` into Kaggle, attach the Gemma 4 Developer Agent competition data, choose **Accelerator → None**, and run all cells. The notebook contains the compiler and its tests. It needs Python 3.10+ and Git. It uses the mount shown in the sample screenshot, `/kaggle/input/competitions/gemma-4-developer-agent`. Override `DATA_DIR` in the first code cell for another mount. This stage needs only the task registry and base snapshots.
+Use the checked-in compiler to build Stage 1 on CPU. It needs Python 3.10 or later, Git, and the competition task registry and repository snapshots. On Kaggle, attach the Gemma 4 Developer Agent competition data and use its mounted directory as the `--input` path.
 
-Download `/kaggle/working/localization_stage1_dataset.zip` and open `summary.json`. The archive contains private evaluation data. For the later Gym, give the policy access only to public task records and the approved read-only base assets. Keep the input registry, label cache and private output outside its tool roots.
+After building, open `summary.json` in the output directory. For the later Gym, give the policy access only to public task records and the approved read-only base assets. Keep the input registry, label cache and private output outside its tool roots. To inspect the existing build, see the [PatchPoint dataset page](../../dataset/README.md).
 
 ## What the build produces
 
@@ -22,8 +22,8 @@ Download `/kaggle/working/localization_stage1_dataset.zip` and open `summary.jso
 From the project root, use a fresh output directory for each build. The build publishes it only after all rows have been accounted for.
 
 ```text
-python -m unittest discover -s localization_training -p test_dataset.py -v
-python localization_training/build_dataset.py --input sample --output stage1_local_run
+python -m unittest discover -s source/localization_training -p test_dataset.py -v
+python source/localization_training/build_dataset.py --input /path/to/competition-data --output stage1_local_run
 ```
 
 The default private label cache is a sibling of the output. Repeated builds reuse labels keyed by task, repository, commit, compiler version, patch and touched source content.
