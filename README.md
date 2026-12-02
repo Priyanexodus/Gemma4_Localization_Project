@@ -10,6 +10,7 @@ This project investigates training a Gemma 4 E4B adapter to locate relevant file
 | --- | --- |
 | Task records, reference labels, and splits | [PatchPoint data card](dataset/DATA_CARD.md) |
 | The six tools, episode flow, and reward calculation | [Gym environment and rewards](docs/ENVIRONMENT_AND_REWARDS.md) |
+| The prompts, tool-call examples, and submission prefix | [Localization Gym prompts](docs/PROMPTS.md) |
 | What the adapter trains and how checkpoints are selected | [Rank-128 adapter guide](docs/RANK_128_ADAPTER.md) |
 | Why these design choices were made | [Literature analysis](docs/LITERATURE_ANALYSIS.md) |
 | What the pilot showed and what v12 still needs to verify | [Experiment record](docs/EXPERIMENT.md) |
