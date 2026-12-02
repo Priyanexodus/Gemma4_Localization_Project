@@ -18,7 +18,7 @@ The asset ZIP and full notebook include the Stage 1 dataset and are excluded fro
 - `assets/` contains the Kaggle dataset upload for the lightweight notebook.
 - `source/` contains the available gym and dataset-building source. The notebook runs its packaged gym copy, which is the authoritative code for that run.
 - `diagnostics/` contains the earlier fitting-issue submission diagnostic.
-- `docs/` contains the [Gym environment and reward reference](docs/ENVIRONMENT_AND_REWARDS.md), [literature analysis](docs/LITERATURE_ANALYSIS.md), the experiment record, and earlier project documents.
+- `docs/` contains the [Gym environment and reward reference](docs/ENVIRONMENT_AND_REWARDS.md), [rank-128 adapter guide](docs/RANK_128_ADAPTER.md), [literature analysis](docs/LITERATURE_ANALYSIS.md), the experiment record, and earlier project documents.
 - [Dataset directory](dataset/README.md) contains the Stage 1 records, data card, charts, and Kaggle listing copy.
 - `local/` contains the previous adapter, private traces and Stage 1 dataset. It is excluded from Git.
 
